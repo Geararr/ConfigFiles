@@ -14,6 +14,8 @@
 -- Create your files separately and then require them like this:
 -- require("myColors")
 
+local wallpaperManager = require("custom/wallpaperManager")
+
 local function is_program_running(name)
 	local handle = io.popen("pgrep -x " .. name)
 	if not handle then
@@ -84,11 +86,13 @@ local windows = "rofi -show window -show-icons"
 hl.on("hyprland.start", function()
 	hl.exec_cmd("openrgb --profile cool --noautoconnect")
 	hl.exec_cmd('lact cli profile set "Default"')
+
 	hl.exec_cmd("awww-daemon")
+	wallpaperManager.init()
+
 	hl.exec_cmd("waybar")
 	hl.exec_cmd("swaync")
 	hl.exec_cmd("systemctl --user enable --now hyprpolkitagent.service")
-	hl.exec_cmd("awww img /home/gear/Pictures/mc_wallpaper.jpg")
 
 	-- check if waybar is running after a logout or smth
 	if not is_program_running("waybar") then
@@ -269,7 +273,7 @@ hl.config({
 
 		follow_mouse = 1,
 
-		sensitivity = 1.8, -- -1.0 - 1.0, 0 means no modification.
+		sensitivity = 1.0, -- -1.0 - 1.0, 0 means no modification.
 
 		touchpad = {
 			natural_scroll = false,
