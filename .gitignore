@@ -1,8 +1,15 @@
-* 
-
+/* 
 !.gitignore
-!hypr/
-!waybar/
-!wlogout/
-!wofi/
+
+!/hypr/
+!/hypr/**
+
+!/waybar/
+!/waybar/**
+
+!/wlogout/
+!/wlogout/**
+
+!/wofi/
+!/wofi/**
 
